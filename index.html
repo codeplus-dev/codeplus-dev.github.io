@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CODE+ — Production Systems &amp; Rust Engineering</title>
+  <meta name="description" content="Bespoke 4K engineering masterclasses in Rust, distributed systems, real-time backends, and local AI infrastructure. Zero cloud lock-in." />
+  <meta name="theme-color" content="#0a0a0c" />
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("codeplus_theme");
+        if (t === "light" || t === "dark") {
+          document.documentElement.setAttribute("data-theme", t);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Razor-thin GPU scroll progress indicator -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <!-- Bespoke ambient architectural canvas (silk sheen + precision grid + orbital arcs + breathing light) -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-glow"></div>
+    <div class="ambient-sheen"></div>
+    <svg class="ambient-arc" viewBox="0 0 800 800" fill="none">
+      <circle cx="400" cy="400" r="320" stroke="currentColor" stroke-width="0.75" stroke-dasharray="2 10" />
+      <circle cx="400" cy="400" r="240" stroke="currentColor" stroke-width="0.6" />
+      <circle cx="400" cy="400" r="150" stroke="currentColor" stroke-width="0.5" stroke-dasharray="6 14" />
+      <path d="M400 40 V120 M400 680 V760 M40 400 H120 M680 400 H760" stroke="currentColor" stroke-width="0.75" />
+    </svg>
+    <svg class="ambient-arc-secondary" viewBox="0 0 600 600" fill="none">
+      <circle cx="300" cy="300" r="260" stroke="currentColor" stroke-width="0.7" stroke-dasharray="3 12" />
+      <circle cx="300" cy="300" r="185" stroke="currentColor" stroke-width="0.55" />
+      <path d="M292 300 H308 M300 292 V308" stroke="currentColor" stroke-width="0.8" />
+    </svg>
+    <div class="ambient-ticks">
+      <span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+  <!-- Subtle matte film grain texture -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Independent Floating Architectural Header -->
+  <div class="header-wrap" id="headerWrap">
+    <header class="header" id="header">
+      <div class="header-inner">
+        <a href="#top" class="brand" aria-label="Code Plus">
+          <span class="brand-glyph" aria-hidden="true">+</span>
+          <span class="brand-word">CODE<span class="brand-sub">PLUS</span></span>
+        </a>
+
+        <nav class="nav" id="nav" aria-label="Primary">
+          <a href="#architecture"><span>01</span> Architecture</a>
+          <a href="#catalog"><span>02</span> Catalog</a>
+          <a href="#repos"><span>03</span> Source</a>
+          <a href="#dispatch"><span>04</span> Dispatch</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="https://github.com/codeplus-dev" target="_blank" rel="noopener" class="nav-ext">GH ↗</a>
+          <a href="https://x.com/codeplus_dev" target="_blank" rel="noopener" class="nav-ext">X ↗</a>
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme" title="Toggle Dark / Luxury Light">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4.5" />
+              <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" />
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z" />
+            </svg>
+          </button>
+          <a href="https://www.youtube.com/@codeplusdev" target="_blank" rel="noopener" class="cta-sq">
+            SUBSCRIBE
+          </a>
+          <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">MENU</button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main id="top">
+    <!-- Editorial Hero Split -->
+    <section class="hero" id="architecture">
+      <div class="shell hero-grid">
+        <div class="hero-left">
+          <div class="spec-kicker mono">
+            <span>ISSUE 003</span>
+            <span>&mdash;</span>
+            <span>4K UHD / 30FPS</span>
+            <span>&mdash;</span>
+            <span>@CODEPLUSDEV</span>
+          </div>
+
+          <h1 class="hero-h1">
+            Systems<br />
+            engineered<br />
+            <em class="serif-accent">in pure Rust.</em>
+          </h1>
+
+          <p class="hero-lead">
+            No fluff. No managed cloud bills. Frame-accurate 4K masterclasses taking you from ownership fundamentals to live, multi-container distributed backends—verified line by line on disk.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#catalog" class="btn-solid">
+              <span>BROWSE INDEX</span>
+              <span class="arrow">&rarr;</span>
+            </a>
+            <a href="https://github.com/codeplus-dev/rust-masterclass-2026-part-3" target="_blank" rel="noopener" class="btn-outline">
+              <span>PART 03 REPO ↗</span>
+            </a>
+          </div>
+
+          <div class="hero-specs">
+            <div class="h-spec">
+              <span class="mono h-spec-k">SERIES</span>
+              <span class="h-spec-v">03 Live</span>
+            </div>
+            <div class="h-spec">
+              <span class="mono h-spec-k">RUNTIME</span>
+              <span class="h-spec-v">19 Videos</span>
+            </div>
+            <div class="h-spec">
+              <span class="mono h-spec-k">CAPTIONS</span>
+              <span class="h-spec-v">11 Langs</span>
+            </div>
+            <div class="h-spec">
+              <span class="mono h-spec-k">COST</span>
+              <span class="h-spec-v">$0 Local</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bespoke Interactive 5-Pillar Architecture Schematic -->
+        <div class="hero-right">
+          <div class="schematic-head mono">
+            <span>FIG. 06 &mdash; DISTRIBUTED_PULSE_PLATFORM</span>
+            <span class="sc-hint">SELECT NODE</span>
+          </div>
+
+          <div class="schematic-canvas" id="schematicNodes">
+            <svg class="schematic-lines" viewBox="0 0 600 320" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M98 76 H215" />
+              <path d="M355 76 H472" />
+              <path d="M520 112 V186" />
+              <path d="M472 222 H355" />
+              <path d="M215 222 H98" />
+              <path d="M62 186 V112" stroke-dasharray="5 5" />
+            </svg>
+
+            <button class="node active" data-node="axum" style="grid-area: a">
+              <span class="node-idx mono">01</span>
+              <span class="node-name">AXUM</span>
+              <span class="node-port mono">:3000</span>
+            </button>
+            <button class="node" data-node="grpc" style="grid-area: b">
+              <span class="node-idx mono">02</span>
+              <span class="node-name">TONIC gRPC</span>
+              <span class="node-port mono">:50051</span>
+            </button>
+            <button class="node" data-node="postgres" style="grid-area: c">
+              <span class="node-idx mono">03</span>
+              <span class="node-name">POSTGRES 16</span>
+              <span class="node-port mono">:5432</span>
+            </button>
+            <button class="node" data-node="redis" style="grid-area: d">
+              <span class="node-idx mono">04</span>
+              <span class="node-name">REDIS 7</span>
+              <span class="node-port mono">:6379</span>
+            </button>
+            <button class="node" data-node="nats" style="grid-area: e">
+              <span class="node-idx mono">05</span>
+              <span class="node-name">JETSTREAM</span>
+              <span class="node-port mono">:4222</span>
+            </button>
+            <button class="node" data-node="prom" style="grid-area: f">
+              <span class="node-idx mono">06</span>
+              <span class="node-name">PROMETHEUS</span>
+              <span class="node-port mono">:9090</span>
+            </button>
+          </div>
+
+          <div class="node-inspector" id="nodeInspector">
+            <div class="ni-top mono">
+              <span id="niFile">src/main.rs</span>
+              <span class="ni-pill" id="niRole">HTTP GATEWAY</span>
+            </div>
+            <p class="ni-desc" id="niDesc"></p>
+            <pre class="ni-code"><code id="niCode"></code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Infinite Editorial Ticker -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track mono">
+        <span>AXUM 0.7</span><span class="tk-dot">/</span>
+        <span>TONIC gRPC</span><span class="tk-dot">/</span>
+        <span>POSTGRES 16</span><span class="tk-dot">/</span>
+        <span>REDIS 7 CACHE-ASIDE</span><span class="tk-dot">/</span>
+        <span>NATS JETSTREAM DLQ</span><span class="tk-dot">/</span>
+        <span>WEBSOCKETS PUB/SUB</span><span class="tk-dot">/</span>
+        <span>PROMETHEUS &amp; GRAFANA</span><span class="tk-dot">/</span>
+        <span>ZERO CLOUD BILLS</span><span class="tk-dot">/</span>
+        <span>AXUM 0.7</span><span class="tk-dot">/</span>
+        <span>TONIC gRPC</span><span class="tk-dot">/</span>
+        <span>POSTGRES 16</span><span class="tk-dot">/</span>
+        <span>REDIS 7 CACHE-ASIDE</span><span class="tk-dot">/</span>
+        <span>NATS JETSTREAM DLQ</span><span class="tk-dot">/</span>
+        <span>WEBSOCKETS PUB/SUB</span><span class="tk-dot">/</span>
+        <span>PROMETHEUS &amp; GRAFANA</span><span class="tk-dot">/</span>
+        <span>ZERO CLOUD BILLS</span><span class="tk-dot">/</span>
+      </div>
+    </div>
+
+    <!-- Masterclass Catalog (Index List + Blueprint Grid Toggle) -->
+    <section class="band" id="catalog">
+      <div class="shell">
+        <div class="band-head">
+          <div>
+            <span class="mono band-idx">02 &mdash; MASTERCLASS CATALOG</span>
+            <h2 class="band-title">Complete Episode <em class="serif-accent">Index</em></h2>
+          </div>
+
+          <div class="catalog-controls">
+            <div class="search-box">
+              <span class="mono search-key">/</span>
+              <input type="search" id="searchInput" placeholder="Filter by crate, topic, or title..." aria-label="Search episodes" />
+            </div>
+            <div class="view-switch" role="group" aria-label="View mode">
+              <button class="view-btn active" data-view="list" title="Index list view">INDEX</button>
+              <button class="view-btn" data-view="grid" title="Blueprint grid view">GRID</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-tabs" id="filterBar" role="tablist">
+          <button class="f-tab active" data-filter="all">ALL <span class="mono" id="countAll">20</span></button>
+          <button class="f-tab" data-filter="part3">03 DISTRIBUTED</button>
+          <button class="f-tab" data-filter="part2">02 PRODUCTION</button>
+          <button class="f-tab" data-filter="part1">01 FOUNDATIONS</button>
+          <button class="f-tab" data-filter="part4">04 AI SYSTEMS</button>
+        </div>
+
+        <div id="catalogContainer" class="catalog-list"></div>
+
+        <div id="emptyState" class="empty-row hidden">
+          <p class="mono">NO MATCHING ENTRIES FOUND.</p>
+          <button class="btn-outline btn-xs" id="clearSearchBtn">RESET FILTER</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ruled Repositories Ledger -->
+    <section class="band band-bordered" id="repos">
+      <div class="shell">
+        <div class="band-head">
+          <div>
+            <span class="mono band-idx">03 &mdash; OPEN-SOURCE LEDGER</span>
+            <h2 class="band-title">Verified <em class="serif-accent">Repositories</em></h2>
+          </div>
+          <a href="https://github.com/codeplus-dev" target="_blank" rel="noopener" class="btn-outline btn-xs">
+            GITHUB.COM/CODEPLUS-DEV ↗
+          </a>
+        </div>
+
+        <div class="repo-ledger" id="reposGrid"></div>
+      </div>
+    </section>
+
+    <!-- Signature Oxide Vermilion Poster Band (Series 4) -->
+    <section class="poster-band">
+      <div class="shell poster-inner">
+        <div class="poster-left">
+          <span class="mono poster-kicker">NEXT TRANSMISSION &mdash; SERIES 04</span>
+          <h2 class="poster-title">
+            High-Performance<br />
+            <em class="serif-dark">AI Systems</em> in Rust.
+          </h2>
+          <p class="poster-desc">
+            Zero Python wrappers. Pure local tensor inference with Candle &amp; Burn, streaming Axum SSE token gateways, vector embeddings, and hybrid RAG—benchmarked in 4K.
+          </p>
+        </div>
+        <div class="poster-right">
+          <ul class="poster-spec mono">
+            <li><span>01</span><span>CANDLE &amp; BURN RUNTIMES</span></li>
+            <li><span>02</span><span>AXUM SSE TOKEN STREAMING</span></li>
+            <li><span>03</span><span>EMBEDDINGS &amp; HYBRID RAG</span></li>
+            <li><span>04</span><span>100% LOCAL BENCHMARKS</span></li>
+          </ul>
+          <div class="poster-ctas">
+            <a href="https://www.youtube.com/@codeplusdev" target="_blank" rel="noopener" class="btn-ink">SUBSCRIBE ON YOUTUBE ↗</a>
+            <a href="https://x.com/codeplus_dev" target="_blank" rel="noopener" class="btn-ink-outline">FOLLOW ON X ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Web3Forms Dispatch Contact Section -->
+    <section class="band" id="dispatch">
+      <div class="shell dispatch-grid">
+        <div class="dispatch-left">
+          <span class="mono band-idx">04 &mdash; DIRECT DISPATCH</span>
+          <h2 class="band-title">Start a <em class="serif-accent">conversation.</em></h2>
+          <p class="dispatch-copy">
+            Propose a deep-dive Rust topic, report a bug in any repository, or reach out for sponsorships and engineering collaborations. Powered directly by Web3Forms—zero backend.
+          </p>
+
+          <div class="link-ledger">
+            <a href="https://www.youtube.com/@codeplusdev" target="_blank" rel="noopener" class="ll-row">
+              <span class="mono ll-k">01</span>
+              <span class="ll-name">YouTube</span>
+              <span class="mono ll-handle">@codeplusdev</span>
+              <span class="ll-arr">↗</span>
+            </a>
+            <a href="https://x.com/codeplus_dev" target="_blank" rel="noopener" class="ll-row">
+              <span class="mono ll-k">02</span>
+              <span class="ll-name">X (Twitter)</span>
+              <span class="mono ll-handle">@codeplus_dev</span>
+              <span class="ll-arr">↗</span>
+            </a>
+            <a href="https://github.com/codeplus-dev" target="_blank" rel="noopener" class="ll-row">
+              <span class="mono ll-k">03</span>
+              <span class="ll-name">GitHub</span>
+              <span class="mono ll-handle">codeplus-dev</span>
+              <span class="ll-arr">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <form class="dispatch-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+          <input type="hidden" name="access_key" id="web3KeyInput" value="4e198e92-e0b1-4440-994e-84208dbe9717" />
+          <input type="hidden" name="subject" value="New Dispatch — Code Plus Website" />
+          <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off" />
+
+          <div class="df-row">
+            <label class="df-field">
+              <span class="mono">NAME *</span>
+              <input type="text" id="name" name="name" placeholder="Your full name" required />
+            </label>
+            <label class="df-field">
+              <span class="mono">EMAIL *</span>
+              <input type="email" id="email" name="email" placeholder="you@domain.dev" required />
+            </label>
+          </div>
+
+          <label class="df-field">
+            <span class="mono">SUBJECT</span>
+            <select id="topic" name="topic">
+              <option value="Episode Suggestion">Episode / Series Suggestion</option>
+              <option value="Code / GitHub Help">Repository / Code Question</option>
+              <option value="Sponsorship / Collab">Sponsorship &amp; Collaboration</option>
+              <option value="General">General Inquiry</option>
+            </select>
+          </label>
+
+          <label class="df-field">
+            <span class="mono">MESSAGE *</span>
+            <textarea id="message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+          </label>
+
+          <div class="df-foot">
+            <button type="submit" class="btn-solid" id="submitBtn">
+              <span class="btn-label">SEND DISPATCH</span>
+              <span class="arrow">&rarr;</span>
+            </button>
+            <span class="mono df-note">WEB3FORMS &bull; DIRECT INBOX</span>
+          </div>
+
+          <p class="df-status mono" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Architectural Footer -->
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <div class="f-left">
+        <span class="brand-word">CODE<span class="brand-sub">PLUS</span></span>
+        <span class="mono f-meta">&copy; 2026 &mdash; CRAFTED BY CODE PLUS</span>
+      </div>
+      <div class="f-right mono">
+        <a href="https://www.youtube.com/@codeplusdev" target="_blank" rel="noopener">YOUTUBE</a>
+        <a href="https://x.com/codeplus_dev" target="_blank" rel="noopener">X</a>
+        <a href="https://github.com/codeplus-dev" target="_blank" rel="noopener">GITHUB</a>
+        <a href="#top">TOP ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Right-Side Slide-Over Dossier Drawer -->
+  <div class="drawer-backdrop hidden" id="drawerBackdrop">
+    <aside class="drawer" id="episodeDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer-top">
+        <span class="mono drawer-kicker" id="drawerKicker">DOSSIER</span>
+        <button class="drawer-close mono" id="drawerClose" aria-label="Close drawer">ESC [×]</button>
+      </div>
+      <div class="drawer-content" id="drawerContent"></div>
+    </aside>
+  </div>
+
+  <!-- Minimal Toast -->
+  <div class="toast mono hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
