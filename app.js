@@ -215,19 +215,31 @@
     revealTargets.forEach((el) => io.observe(el));
   }
 
-  // Mobile nav
+  // Mobile nav (with outside-click, Escape, and resize cleanup)
   const menuBtn = $("#menuBtn");
   const nav = $("#nav");
-  menuBtn?.addEventListener("click", () => {
-    const open = nav.classList.toggle("open");
+  function setMenuOpen(open) {
+    if (!nav || !menuBtn) return;
+    nav.classList.toggle("open", open);
     menuBtn.setAttribute("aria-expanded", String(open));
     menuBtn.textContent = open ? "CLOSE" : "MENU";
+  }
+  menuBtn?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    setMenuOpen(!nav.classList.contains("open"));
   });
-  $$("#nav a").forEach((a) => a.addEventListener("click", () => {
-    nav.classList.remove("open");
-    menuBtn?.setAttribute("aria-expanded", "false");
-    if (menuBtn) menuBtn.textContent = "MENU";
-  }));
+  $$("#nav a").forEach((a) => a.addEventListener("click", () => setMenuOpen(false)));
+  document.addEventListener("click", (e) => {
+    if (nav?.classList.contains("open") && !e.target.closest("#header")) {
+      setMenuOpen(false);
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setMenuOpen(false);
+  });
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 980) setMenuOpen(false);
+  }, { passive: true });
 
   // Interactive 5-Pillar Architecture Schematic
   function selectNode(id) {
