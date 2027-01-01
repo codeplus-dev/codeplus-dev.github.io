@@ -8,6 +8,10 @@
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
 
+  // Auto-update footer copyright year every year forever
+  const copyYear = $("#copyYear");
+  if (copyYear) copyYear.textContent = String(new Date().getFullYear());
+
   // Web3Forms key sync
   const keyInput = $("#web3KeyInput");
   if (keyInput && SITE_CONFIG.WEB3FORMS_ACCESS_KEY) {
