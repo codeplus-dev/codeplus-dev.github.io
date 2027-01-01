@@ -200,20 +200,7 @@
     observedSections.forEach((s) => secIO.observe(s));
   }
 
-  // Non-blocking Progressive Reveal (NEVER hides sections blank on fast scroll!)
-  const revealTargets = $$(".band-head, .filter-tabs, .poster-inner, .dispatch-left, .dispatch-form, #reposGrid");
-  revealTargets.forEach((el) => el.setAttribute("data-reveal", ""));
-  if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("in-view");
-          io.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0, rootMargin: "120px 0px 120px 0px" });
-    revealTargets.forEach((el) => io.observe(el));
-  }
+  // Instant crisp scroll rendering (zero blank tiles, zero mid-scroll animation churn)
 
   // Mobile nav (with outside-click, Escape, and resize cleanup)
   const menuBtn = $("#menuBtn");
